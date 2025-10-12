@@ -21,7 +21,7 @@ func main() {
 		log.Printf("could not get recent status: %v", err)
 	}
 	if status != nil {
-		if err := notification.NotifyRecentUsage(status.Duration); err != nil {
+		if err := notification.NotifyRecentUsage(status.Date, status.Duration); err != nil {
 			log.Printf("could not send notification: %v", err)
 		}
 	}
