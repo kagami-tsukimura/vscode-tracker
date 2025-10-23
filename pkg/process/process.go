@@ -6,7 +6,7 @@ import "os/exec"
 // IsVSCodeRunning はVSCodeのプロセスが実行中か確認します。
 func IsVSCodeRunning() (bool, error) {
 	// pgrepコマンドでVSCodeのレンダラープロセス（UIプロセス）が存在するか確認
-	out, err := exec.Command("pgrep", "-af", "code.*--type=renderer").Output()
+	out, err := exec.Command("pgrep", "-af", "code").Output()
 
 	if err != nil {
 		// pgrepの終了コード1: 該当プロセスなし
