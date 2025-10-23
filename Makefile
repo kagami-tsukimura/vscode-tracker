@@ -6,7 +6,7 @@ CMD_PATH=./cmd/vscode-tracker
 GOPATH ?= $(shell go env GOPATH)
 
 # デフォルトターゲット
-all: build
+all: install
 
 # バイナリをビルド
 build: fmt
@@ -25,7 +25,7 @@ clean:
 
 # プログラムを実行
 run:
-	@go run ${CMD_PATH}
+	@CGO_ENABLED=1 go run ${CMD_PATH}
 
 # テストを実行
 test:
