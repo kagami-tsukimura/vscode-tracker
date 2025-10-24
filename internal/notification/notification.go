@@ -2,11 +2,14 @@ package notification
 
 import (
 	"fmt"
+	"os"
 
 	"github.com/gen2brain/beeep"
+	"github.com/kagami-tsukimura/vscode-tracker/icon"
 )
 
 const (
+	appName           = "vscode-tracker"
 	timeFormat        = "%s %dh%dm%ds"
 	timeFormatMinutes = "%s %dm%ds"
 	timeFormatSeconds = "%s %ds"
@@ -29,5 +32,20 @@ func FormatDuration(date string, duration int64) string {
 // NotifyRecentUsage は直近の利用時間を通知します。
 func NotifyRecentUsage(date string, duration int64) error {
 	durationMsg := FormatDuration(date, duration)
-	return beeep.Notify("Recent VSCode time: ", durationMsg, "")
+	beeep.AppName = appName
+
+	iconFile, err := os.CreateTemp("", "icon-*.png")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(iconFile.Name())
+
+	if _, err := iconFile.Write(icon.Icon); err != nil {
+		return err
+	}
+	if err := iconFile.Close(); err != nil {
+		return err
+	}
+
+	return beeep.Notify("Recent VSCode time: ", durationMsg, iconFile.Name())
 }
